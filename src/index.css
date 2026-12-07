@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fynix Light Palette */
+  --color-primary: #073B32;
+  --color-primary-hover: #104C3E;
+  --color-primary-light: #EAF6DF;
+
+  --color-accent: #A7E86D;
+  --color-accent-hover: #96DC58;
+  --color-accent-light: #C8F2A7;
+
+  --color-forest-secondary: #104C3E;
+  --color-pale-green: #EAF6DF;
+
+  --color-success: #104C3E;
+  --color-success-light: #EEF7E8;
+  --color-warning: #B7791F;
+  --color-warning-light: #FEF8EC;
+  --color-danger: #C53F41;
+  --color-danger-light: #FDF1F1;
+
+  --color-bg: #F5F7F3;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EDF2EA;
+  --color-border: #E7ECE7;
+
+  --color-text: #073B32;
+  --color-text-secondary: #104C3E;
+  --color-text-tertiary: #2B5446;
+  --color-muted: #2B5446;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.6875rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-sm: 0 1px 2px 0 rgb(7 59 50 / 0.04);
+  --shadow-md: 0 6px 20px -4px rgb(7 59 50 / 0.06), 0 2px 6px -2px rgb(7 59 50 / 0.03);
+  --shadow-lg: 0 14px 32px -6px rgb(7 59 50 / 0.12), 0 4px 10px -4px rgb(7 59 50 / 0.05);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color-primary: #145949;
+  --color-primary-hover: #1B6E5B;
+  --color-primary-light: rgb(167 232 109 / 0.14);
+
+  --color-accent: #A7E86D;
+  --color-accent-hover: #B8EE86;
+  --color-accent-light: rgb(167 232 109 / 0.2);
+
+  --color-forest-secondary: #1D4D40;
+  --color-pale-green: rgb(167 232 109 / 0.1);
+
+  --color-success: #88C96A;
+  --color-success-light: rgb(121 184 91 / 0.16);
+  --color-warning: #ECC371;
+  --color-warning-light: rgb(232 183 93 / 0.16);
+  --color-danger: #EE8687;
+  --color-danger-light: rgb(228 111 112 / 0.16);
+
+  --color-bg: #0B1512;
+  --color-surface: #12201C;
+  --color-surface-subtle: #182923;
+  --color-border: #22362E;
+
+  --color-text: #F2F5F3;
+  --color-text-secondary: #D4E0DA;
+  --color-text-tertiary: #A6BAB0;
+  --color-muted: #A6BAB0;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-md: 0 6px 20px -4px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 16px 36px -6px rgb(0 0 0 / 0.45);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-bg text-text antialiased transition-colors duration-200;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background-color: var(--color-accent-light);
+    color: #073B32;
+  }
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: var(--color-surface-subtle);
+}
+
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover,
+html.dark .hover\:bg-gray-200:hover {
+  background-color: #1F352E;
+}
+
+html.dark .text-gray-900,
+html.dark .text-gray-700 {
+  color: var(--color-text);
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color-scheme: dark;
+}
+
+@layer utilities {
+  .font-financial {
+    font-family: var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .card-surface {
+    @apply bg-surface border border-border rounded-[18px] shadow-sm transition-all duration-200;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 9999px;
+  }
+  .animate-in {
+    animation: animateIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  .animate-slide-in {
+    animation: slideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

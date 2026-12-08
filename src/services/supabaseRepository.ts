@@ -338,10 +338,13 @@ export class SupabaseRepository implements FinanceRepository {
     input: RegisterInput
   ): Promise<{ session: AuthSession | null; requiresEmailConfirmation: boolean }> {
     const client = getSupabaseClient();
+    const emailRedirectTo =
+      typeof window !== "undefined" ? `${window.location.origin}/login` : undefined;
     const { data, error } = await client.auth.signUp({
       email: input.email.trim(),
       password: input.password,
       options: {
+        ...(emailRedirectTo ? { emailRedirectTo } : {}),
         data: {
           full_name: input.fullName.trim(),
         },

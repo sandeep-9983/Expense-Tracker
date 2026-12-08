@@ -10,11 +10,11 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
   ({ className, variant = "default", children, ...props }, ref) => {
     const variants = {
       default: "bg-surface-subtle text-text-secondary",
-      success: "bg-success-light text-[#073B32] dark:text-success",
-      warning: "bg-warning-light text-[#6E4909] dark:text-warning",
-      danger: "bg-danger-light text-[#9B2C2C] dark:text-danger",
-      info: "bg-primary-light text-[#073B32] dark:text-[#F2F5F3]",
-      lime: "bg-accent text-[#073B32]",
+      success: "bg-success-light text-on-success-light",
+      warning: "bg-warning-light text-on-warning-light",
+      danger: "bg-danger-light text-on-danger-light",
+      info: "bg-primary-light text-primary-ink",
+      lime: "bg-accent text-on-accent",
     };
 
     return (

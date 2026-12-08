@@ -215,7 +215,7 @@ export function ExpensesPage() {
           value={format(currentMonthTotal)}
           sublabel="Current month spending"
           icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
-          iconContainerClassName="bg-primary-light text-[#073B32] dark:text-[#F2F5F3]"
+          iconContainerClassName="bg-primary-light text-primary-ink"
         />
         <StatCard
           label="Categories Used"
@@ -292,7 +292,7 @@ export function ExpensesPage() {
                   setDateFrom(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary dark:focus:border-accent focus:outline-none"
+                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary focus:outline-none"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -307,7 +307,7 @@ export function ExpensesPage() {
                   setDateTo(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary dark:focus:border-accent focus:outline-none"
+                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary focus:outline-none"
               />
             </div>
           </div>
@@ -422,7 +422,7 @@ export function ExpensesPage() {
                                   setEditingExpense(expense);
                                   setFormOpen(true);
                                 }}
-                                className="p-2 text-muted hover:text-[#073B32] dark:hover:text-[#F2F5F3] hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
+                                className="p-2 text-muted hover:text-primary-ink hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
                                 aria-label="Edit expense"
                               >
                                 <Edit className="h-4 w-4" aria-hidden="true" />
@@ -489,7 +489,7 @@ export function ExpensesPage() {
                               setEditingExpense(expense);
                               setFormOpen(true);
                             }}
-                            className="p-1.5 text-muted hover:text-[#073B32] dark:hover:text-[#F2F5F3] rounded-lg"
+                            className="p-1.5 text-muted hover:text-primary-ink rounded-lg"
                             aria-label="Edit expense"
                           >
                             <Edit className="h-4 w-4" aria-hidden="true" />

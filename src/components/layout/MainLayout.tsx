@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
+import { ThemeBackdrop } from "../theme/ThemeScenery";
 import { cn } from "../../lib/utils";
 import { LayoutDashboard, Receipt, Wallet, Target, Menu } from "lucide-react";
 
@@ -75,7 +76,9 @@ export function MainLayout() {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <div className="min-h-screen bg-bg text-text relative">
+      <ThemeBackdrop variant="app" />
+
       {/* Desktop Fixed Sidebar + Mobile Slide Drawer */}
       <div
         className={cn(
@@ -88,14 +91,14 @@ export function MainLayout() {
 
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#073B32]/40 dark:bg-black/60 backdrop-blur-[1px] lg:hidden"
+          className="fixed inset-0 z-40 bg-backdrop backdrop-blur-[1px] lg:hidden"
           onClick={() => setSidebarOpen(false)}
           aria-hidden="true"
         />
       )}
 
       {/* Main Content Area */}
-      <div className="lg:pl-64 min-h-screen flex flex-col">
+      <div className="lg:pl-64 min-h-screen flex flex-col relative z-10">
         <Header onMenuClick={() => setSidebarOpen(true)} />
         <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 max-w-7xl w-full mx-auto" role="main">
           <Outlet />
@@ -119,8 +122,8 @@ export function MainLayout() {
                 cn(
                   "flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[11px] font-medium transition-colors",
                   isActive
-                    ? "text-[#073B32] dark:text-[#F2F5F3] bg-primary-light font-semibold"
-                    : "text-[#104C3E] dark:text-muted"
+                    ? "text-primary-ink bg-primary-light font-semibold"
+                    : "text-text-secondary"
                 )
               }
             >

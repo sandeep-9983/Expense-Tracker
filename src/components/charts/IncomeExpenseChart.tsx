@@ -9,7 +9,7 @@ import {
   Legend,
 } from "recharts";
 import type { MonthlyTrend } from "../../types";
-import { useCurrency } from "../../hooks/useAppHooks";
+import { useCurrency, useTheme } from "../../hooks/useAppHooks";
 
 interface IncomeExpenseChartProps {
   data: MonthlyTrend[];
@@ -18,6 +18,8 @@ interface IncomeExpenseChartProps {
 
 export function IncomeExpenseChart({ data, heightClass = "h-72" }: IncomeExpenseChartProps) {
   const { format, formatCompact } = useCurrency();
+  const { themeConfig } = useTheme();
+  const { income, expenses } = themeConfig.chartColors;
 
   return (
     <div className={heightClass}>
@@ -49,18 +51,18 @@ export function IncomeExpenseChart({ data, heightClass = "h-72" }: IncomeExpense
             }}
             formatter={(value) => format(Number(value ?? 0))}
           />
-          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px", color: "var(--color-text-secondary)" }} />
           <Bar
             dataKey="income"
             name="Income"
-            fill="#A7E86D"
+            fill={income}
             radius={[6, 6, 0, 0]}
             maxBarSize={28}
           />
           <Bar
             dataKey="expenses"
             name="Expenses"
-            fill="#073B32"
+            fill={expenses}
             radius={[6, 6, 0, 0]}
             maxBarSize={28}
           />

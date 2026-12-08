@@ -84,7 +84,7 @@ export function ForgotPasswordPage() {
         )}
         <p className="text-center text-sm text-muted">
           Remembered your password?{" "}
-          <Link to="/login" className="text-[#073B32] dark:text-[#F2F5F3] hover:underline font-semibold">
+          <Link to="/login" className="text-primary-ink hover:underline font-semibold">
             Back to sign in
           </Link>
         </p>

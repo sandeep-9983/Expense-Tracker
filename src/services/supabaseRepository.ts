@@ -27,6 +27,7 @@ import type {
   UserSettings,
 } from "../types";
 import { toMonthStart, todayISO } from "../utils/date.ts";
+import { getThemePolarity, isValidThemeId, normalizeThemeId } from "../themes/themeConfig.ts";
 import { AppError, type FinanceRepository, type UserFinanceData } from "./repository.ts";
 
 interface DbProfileRow {
@@ -41,7 +42,7 @@ interface DbProfileRow {
 interface DbSettingsRow {
   user_id: string;
   currency: "INR" | "USD" | "EUR";
-  theme: "system" | "light" | "dark";
+  theme: string;
   email_notifications: boolean;
   budget_alert_threshold: number;
   created_at: string;
@@ -131,11 +132,14 @@ function mapProfile(row: DbProfileRow): UserProfile {
   };
 }
 
-function mapSettings(row: DbSettingsRow): UserSettings {
+function mapSettings(row: DbSettingsRow, preferredTheme?: unknown): UserSettings {
+  const resolvedTheme = isValidThemeId(preferredTheme)
+    ? preferredTheme
+    : normalizeThemeId(row.theme);
   return {
     userId: row.user_id,
     currency: row.currency,
-    theme: row.theme,
+    theme: resolvedTheme,
     emailNotifications: row.email_notifications,
     budgetAlertThreshold: Number(row.budget_alert_threshold),
     createdAt: row.created_at,
@@ -244,7 +248,8 @@ export class SupabaseRepository implements FinanceRepository {
   private async fetchProfileAndSettings(
     userId: string,
     emailFallback: string,
-    nameFallback: string
+    nameFallback: string,
+    preferredTheme?: unknown
   ): Promise<{ profile: UserProfile; settings: UserSettings }> {
     const client = getSupabaseClient();
     const [profileRes, settingsRes] = await Promise.all([
@@ -276,9 +281,9 @@ export class SupabaseRepository implements FinanceRepository {
         .select()
         .single();
       if (inserted.error) throwPgError(inserted.error);
-      settings = mapSettings(inserted.data as DbSettingsRow);
+      settings = mapSettings(inserted.data as DbSettingsRow, preferredTheme);
     } else {
-      settings = mapSettings(settingsRes.data as DbSettingsRow);
+      settings = mapSettings(settingsRes.data as DbSettingsRow, preferredTheme);
     }
 
     return { profile, settings };
@@ -300,7 +305,8 @@ export class SupabaseRepository implements FinanceRepository {
     const { profile, settings } = await this.fetchProfileAndSettings(
       authUser.id,
       authUser.email ?? "",
-      fallbackName
+      fallbackName,
+      authUser.user_metadata?.app_theme
     );
     return { user: profile, settings, mode: "supabase" };
   }
@@ -322,7 +328,8 @@ export class SupabaseRepository implements FinanceRepository {
     const { profile, settings } = await this.fetchProfileAndSettings(
       data.user.id,
       data.user.email ?? input.email,
-      fallbackName
+      fallbackName,
+      data.user.user_metadata?.app_theme
     );
     return { user: profile, settings, mode: "supabase" };
   }
@@ -350,7 +357,8 @@ export class SupabaseRepository implements FinanceRepository {
     const { profile, settings } = await this.fetchProfileAndSettings(
       data.user.id,
       data.user.email ?? input.email,
-      input.fullName.trim()
+      input.fullName.trim(),
+      data.user.user_metadata?.app_theme
     );
     return {
       session: { user: profile, settings, mode: "supabase" },
@@ -412,7 +420,13 @@ export class SupabaseRepository implements FinanceRepository {
     const client = getSupabaseClient();
     const payload: Record<string, unknown> = {};
     if (input.currency !== undefined) payload.currency = input.currency;
-    if (input.theme !== undefined) payload.theme = input.theme;
+    if (input.theme !== undefined) {
+      // Persist the 5-theme ID in Supabase auth user_metadata and map polarity to
+      // user_settings.theme ('light' | 'dark') to honor existing DB constraints.
+      const normalized = normalizeThemeId(input.theme);
+      payload.theme = getThemePolarity(normalized);
+      await client.auth.updateUser({ data: { app_theme: normalized } });
+    }
     if (input.emailNotifications !== undefined) payload.email_notifications = input.emailNotifications;
     if (input.budgetAlertThreshold !== undefined) {
       payload.budget_alert_threshold = input.budgetAlertThreshold;
@@ -425,7 +439,13 @@ export class SupabaseRepository implements FinanceRepository {
       .select()
       .single();
     if (error) throwPgError(error);
-    return mapSettings(data as DbSettingsRow);
+
+    let preferredTheme = input.theme;
+    if (!preferredTheme) {
+      const { data: userRes } = await client.auth.getUser();
+      preferredTheme = userRes.user?.user_metadata?.app_theme;
+    }
+    return mapSettings(data as DbSettingsRow, preferredTheme);
   }
 
   async loadUserData(userId: string): Promise<UserFinanceData> {

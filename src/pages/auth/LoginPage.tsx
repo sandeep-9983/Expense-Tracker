@@ -88,7 +88,7 @@ export function LoginPage() {
           {...register("password")}
         />
         <div className="flex items-center justify-end">
-          <Link to="/forgot-password" className="text-sm font-medium text-[#073B32] dark:text-[#F2F5F3] hover:underline">
+          <Link to="/forgot-password" className="text-sm font-medium text-primary-ink hover:underline">
             Forgot password?
           </Link>
         </div>
@@ -115,7 +115,7 @@ export function LoginPage() {
 
         <p className="text-center text-sm text-muted pt-1">
           Don&apos;t have an account?{" "}
-          <Link to="/register" className="text-[#073B32] dark:text-[#F2F5F3] hover:underline font-semibold">
+          <Link to="/register" className="text-primary-ink hover:underline font-semibold">
             Sign up
           </Link>
         </p>

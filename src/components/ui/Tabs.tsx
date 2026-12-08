@@ -38,7 +38,7 @@ export function Tabs<T extends string = string>({
             className={cn(
               "px-3.5 py-1.5 rounded-[10px] text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer",
               isActive
-                ? "bg-primary text-white shadow-sm"
+                ? "bg-primary text-on-primary shadow-sm"
                 : "text-text-secondary hover:text-text hover:bg-surface/60"
             )}
           >

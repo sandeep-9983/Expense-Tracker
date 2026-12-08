@@ -9,7 +9,7 @@ import {
   Legend,
 } from "recharts";
 import type { MonthlyTrend } from "../../types";
-import { useCurrency } from "../../hooks/useAppHooks";
+import { useCurrency, useTheme } from "../../hooks/useAppHooks";
 
 interface SpendingTrendChartProps {
   data: MonthlyTrend[];
@@ -23,23 +23,29 @@ export function SpendingTrendChart({
   heightClass = "h-72",
 }: SpendingTrendChartProps) {
   const { format, formatCompact } = useCurrency();
+  const { theme, themeConfig } = useTheme();
+  const { income, expenses, savings } = themeConfig.chartColors;
+
+  const expenseGradId = `themeExpenseFill-${theme}`;
+  const incomeGradId = `themeIncomeFill-${theme}`;
+  const savingsGradId = `themeSavingsFill-${theme}`;
 
   return (
     <div className={heightClass}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data}>
           <defs>
-            <linearGradient id="fynixExpenseFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#E46F70" stopOpacity={0.22} />
-              <stop offset="95%" stopColor="#E46F70" stopOpacity={0} />
+            <linearGradient id={expenseGradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={expenses} stopOpacity={0.26} />
+              <stop offset="95%" stopColor={expenses} stopOpacity={0} />
             </linearGradient>
-            <linearGradient id="fynixIncomeFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#A7E86D" stopOpacity={0.35} />
-              <stop offset="95%" stopColor="#A7E86D" stopOpacity={0} />
+            <linearGradient id={incomeGradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={income} stopOpacity={0.32} />
+              <stop offset="95%" stopColor={income} stopOpacity={0} />
             </linearGradient>
-            <linearGradient id="fynixSavingsFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#79B85B" stopOpacity={0.28} />
-              <stop offset="95%" stopColor="#79B85B" stopOpacity={0} />
+            <linearGradient id={savingsGradId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor={savings} stopOpacity={0.3} />
+              <stop offset="95%" stopColor={savings} stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
@@ -67,24 +73,24 @@ export function SpendingTrendChart({
             }}
             formatter={(value) => format(Number(value ?? 0))}
           />
-          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
+          <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px", color: "var(--color-text-secondary)" }} />
           {mode === "spending" ? (
             <>
               <Area
                 type="monotone"
                 dataKey="income"
                 name="Income"
-                stroke="#79B85B"
+                stroke={income}
                 strokeWidth={2.25}
-                fill="url(#fynixIncomeFill)"
+                fill={`url(#${incomeGradId})`}
               />
               <Area
                 type="monotone"
                 dataKey="expenses"
                 name="Expenses"
-                stroke="#E46F70"
+                stroke={expenses}
                 strokeWidth={2.25}
-                fill="url(#fynixExpenseFill)"
+                fill={`url(#${expenseGradId})`}
               />
             </>
           ) : (
@@ -92,9 +98,9 @@ export function SpendingTrendChart({
               type="monotone"
               dataKey="savings"
               name="Net Savings"
-              stroke="#79B85B"
+              stroke={savings}
               strokeWidth={2.5}
-              fill="url(#fynixSavingsFill)"
+              fill={`url(#${savingsGradId})`}
             />
           )}
         </AreaChart>

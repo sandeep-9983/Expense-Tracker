@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "../lib/supabase";
 import { authService } from "../services/authService";
+import { normalizeThemeId } from "../themes/themeConfig";
 import type {
   AuthSession,
   LoginInput,
@@ -20,7 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const syncThemeFromSession = useCallback(
     (nextSession: AuthSession | null) => {
       if (nextSession?.settings?.theme && themeCtx) {
-        themeCtx.setTheme(nextSession.settings.theme);
+        themeCtx.setTheme(normalizeThemeId(nextSession.settings.theme));
       }
     },
     [themeCtx]

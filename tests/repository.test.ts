@@ -142,5 +142,14 @@ describe("LocalRepository & FinanceService integration", () => {
       password: "NewPass@2026",
     });
     assert.equal(reloggedA.user.id, userAId);
+    assert.equal(reloggedA.settings.theme, "normal");
+
+    // Theme preference persistence across all 5 themes
+    for (const themeId of ["ghost", "ghibli", "normal", "anime", "motivation"] as const) {
+      const updatedSettings = await repo.updateSettings(userAId, { theme: themeId });
+      assert.equal(updatedSettings.theme, themeId);
+      const sessionAfterReload = await repo.getSession();
+      assert.equal(sessionAfterReload?.settings.theme, themeId);
+    }
   });
 });

@@ -32,7 +32,7 @@ export function StatCard({
       hoverable
       className={cn(
         isFeatured &&
-          "bg-[#073B32] dark:bg-[#0F483B] border-[#073B32] dark:border-[#1B6857] text-white"
+          "featured-balance-card bg-featured-bg border-featured-border text-featured-text"
       )}
     >
       <CardContent className="p-5 sm:p-6">
@@ -41,7 +41,7 @@ export function StatCard({
             <p
               className={cn(
                 "text-xs font-medium tracking-wide",
-                isFeatured ? "text-[#F2F5F3]" : "text-muted"
+                isFeatured ? "text-featured-subtext" : "text-muted"
               )}
             >
               {label}
@@ -49,7 +49,7 @@ export function StatCard({
             <p
               className={cn(
                 "mt-2 text-2xl sm:text-[1.6rem] font-financial leading-tight break-words",
-                isFeatured ? "text-white" : "text-text"
+                isFeatured ? "text-featured-text" : "text-text"
               )}
             >
               {value}
@@ -59,8 +59,8 @@ export function StatCard({
             className={cn(
               "h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0",
               isFeatured
-                ? "bg-[#A7E86D] text-[#073B32]"
-                : iconContainerClassName ?? "bg-primary-light text-[#073B32] dark:text-[#F2F5F3]"
+                ? "bg-featured-icon-bg text-featured-icon-text"
+                : iconContainerClassName ?? "bg-primary-light text-primary-ink"
             )}
           >
             {icon}
@@ -73,17 +73,17 @@ export function StatCard({
                 className={cn(
                   "inline-flex items-center rounded-full px-2 py-0.5 font-semibold tabular-nums",
                   isFeatured
-                    ? "bg-[#A7E86D] text-[#073B32]"
+                    ? "bg-featured-icon-bg text-featured-icon-text"
                     : isGood
-                    ? "bg-success-light text-[#073B32] dark:text-success"
-                    : "bg-danger-light text-[#9B2C2C] dark:text-danger"
+                    ? "bg-success-light text-on-success-light"
+                    : "bg-danger-light text-on-danger-light"
                 )}
               >
                 {trend > 0 ? `+${trend}%` : `${trend}%`}
               </span>
             )}
             {sublabel && (
-              <span className={cn("leading-snug", isFeatured ? "text-[#E2EBE6]" : "text-muted")}>
+              <span className={cn("leading-snug", isFeatured ? "text-featured-subtext" : "text-muted")}>
                 {sublabel}
               </span>
             )}

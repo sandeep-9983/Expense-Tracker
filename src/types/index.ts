@@ -1,5 +1,6 @@
 export type Currency = "INR" | "USD" | "EUR";
-export type ThemeMode = "system" | "light" | "dark";
+export type ThemeId = "ghost" | "ghibli" | "normal" | "anime" | "motivation";
+export type ThemeMode = ThemeId;
 export type CategoryType = "expense" | "income";
 
 export const PAYMENT_METHODS = [

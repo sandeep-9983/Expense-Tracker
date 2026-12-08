@@ -196,7 +196,7 @@ export function IncomePage() {
           value={format(currentMonthTotal)}
           sublabel="Earned this month"
           icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
-          iconContainerClassName="bg-primary-light text-[#073B32] dark:text-[#F2F5F3]"
+          iconContainerClassName="bg-primary-light text-primary-ink"
         />
         <StatCard
           label="Income Sources"
@@ -263,7 +263,7 @@ export function IncomePage() {
                   setDateFrom(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary dark:focus:border-accent focus:outline-none"
+                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary focus:outline-none"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -278,7 +278,7 @@ export function IncomePage() {
                   setDateTo(e.target.value);
                   setPage(1);
                 }}
-                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary dark:focus:border-accent focus:outline-none"
+                className="rounded-[10px] border border-border bg-surface text-text px-3 py-1.5 text-xs focus:border-primary focus:outline-none"
               />
             </div>
           </div>
@@ -354,7 +354,7 @@ export function IncomePage() {
                             )}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-primary-light text-[#073B32] dark:text-[#F2F5F3]">
+                            <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-primary-light text-primary-ink">
                               <CategoryIcon name={src?.icon} className="h-3.5 w-3.5" />
                               {src?.name ?? "Other Income"}
                             </span>
@@ -378,7 +378,7 @@ export function IncomePage() {
                                   setEditingIncome(item);
                                   setFormOpen(true);
                                 }}
-                                className="p-2 text-muted hover:text-[#073B32] dark:hover:text-[#F2F5F3] hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
+                                className="p-2 text-muted hover:text-primary-ink hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
                                 aria-label="Edit income"
                               >
                                 <Edit className="h-4 w-4" aria-hidden="true" />
@@ -408,7 +408,7 @@ export function IncomePage() {
                     <div key={item.id} className="p-4 space-y-2.5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="h-10 w-10 rounded-xl bg-primary-light text-[#073B32] dark:text-[#F2F5F3] flex items-center justify-center flex-shrink-0">
+                          <div className="h-10 w-10 rounded-xl bg-primary-light text-primary-ink flex items-center justify-center flex-shrink-0">
                             <CategoryIcon name={src?.icon} className="h-4 w-4" />
                           </div>
                           <div className="min-w-0">
@@ -437,7 +437,7 @@ export function IncomePage() {
                             setEditingIncome(item);
                             setFormOpen(true);
                           }}
-                          className="p-1.5 text-muted hover:text-[#073B32] dark:hover:text-[#F2F5F3] rounded-lg"
+                          className="p-1.5 text-muted hover:text-primary-ink rounded-lg"
                           aria-label="Edit income"
                         >
                           <Edit className="h-4 w-4" aria-hidden="true" />

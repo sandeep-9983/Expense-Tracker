@@ -79,7 +79,7 @@ export function ResetPasswordPage() {
           Update password
         </Button>
         <p className="text-center text-sm text-muted">
-          <Link to="/login" className="text-[#073B32] dark:text-[#F2F5F3] hover:underline font-semibold">
+          <Link to="/login" className="text-primary-ink hover:underline font-semibold">
             Back to sign in
           </Link>
         </p>

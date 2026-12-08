@@ -204,7 +204,7 @@ export function AnalyticsPage() {
           value={format(periodStats.netSavings)}
           sublabel="Income minus expenses"
           icon={<PiggyBank className="h-5 w-5" aria-hidden="true" />}
-          iconContainerClassName="bg-primary-light text-[#073B32] dark:text-[#F2F5F3]"
+          iconContainerClassName="bg-primary-light text-primary-ink"
         />
         <StatCard
           variant="featured"

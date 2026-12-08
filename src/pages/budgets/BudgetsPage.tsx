@@ -123,7 +123,7 @@ export function BudgetsPage() {
             aria-label="Select budget month"
             value={selectedYm}
             onChange={(e) => e.target.value && setSelectedMonth(toMonthStart(e.target.value))}
-            className="h-10 rounded-[12px] border border-border bg-surface text-text px-3.5 text-sm focus:border-primary dark:focus:border-accent focus:outline-none"
+            className="h-10 rounded-[12px] border border-border bg-surface text-text px-3.5 text-sm focus:border-primary focus:outline-none"
           />
           <Button
             type="button"
@@ -167,7 +167,7 @@ export function BudgetsPage() {
               tone={totals.pct > 100 ? "danger" : totals.pct >= 80 ? "warning" : "lime"}
             />
             {totals.alertCount > 0 && (
-              <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-warning-light px-3.5 py-2 text-xs font-medium text-[#6E4909] dark:text-warning">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-warning-light px-3.5 py-2 text-xs font-medium text-on-warning-light">
                 <AlertTriangle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
                 <span>
                   {totals.alertCount}{" "}
@@ -214,8 +214,8 @@ export function BudgetsPage() {
                       <div
                         className="h-9 w-9 rounded-xl flex items-center justify-center flex-shrink-0"
                         style={{
-                          backgroundColor: `${budget.category?.color ?? "#073B32"}1a`,
-                          color: budget.category?.color ?? "#073B32",
+                          backgroundColor: `${budget.category?.color ?? "#2563eb"}1a`,
+                          color: budget.category?.color ?? "#2563eb",
                         }}
                       >
                         <CategoryIcon name={budget.category?.icon} className="h-4 w-4" />
@@ -266,7 +266,7 @@ export function BudgetsPage() {
                           setEditingBudget(budget);
                           setFormOpen(true);
                         }}
-                        className="p-1.5 text-muted hover:text-[#073B32] dark:hover:text-[#F2F5F3] hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
+                        className="p-1.5 text-muted hover:text-primary-ink hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
                         aria-label="Edit budget"
                       >
                         <Edit className="h-4 w-4" aria-hidden="true" />
@@ -293,7 +293,7 @@ export function BudgetsPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <div className="flex items-center gap-2">
-              <History className="h-4 w-4 text-[#073B32] dark:text-[#F2F5F3]" aria-hidden="true" />
+              <History className="h-4 w-4 text-primary-ink" aria-hidden="true" />
               <CardTitle>Budget History</CardTitle>
             </div>
             <span className="text-xs text-muted">Click a month to view allocations</span>

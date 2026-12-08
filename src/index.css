@@ -4,34 +4,55 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Fynix Light Palette */
-  --color-primary: #073B32;
-  --color-primary-hover: #104C3E;
-  --color-primary-light: #EAF6DF;
+  /* Core Semantic Palette (Normal Theme default) */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-light: #EFF6FF;
+  --color-on-primary: #FFFFFF;
+  --color-primary-ink: #1D4ED8;
 
-  --color-accent: #A7E86D;
-  --color-accent-hover: #96DC58;
-  --color-accent-light: #C8F2A7;
+  --color-accent: #DBEAFE;
+  --color-accent-hover: #BFDBFE;
+  --color-accent-light: #EFF6FF;
+  --color-on-accent: #1E3A8A;
 
-  --color-forest-secondary: #104C3E;
-  --color-pale-green: #EAF6DF;
+  --color-success: #16A34A;
+  --color-success-light: #DCFCE7;
+  --color-on-success-light: #15803D;
 
-  --color-success: #104C3E;
-  --color-success-light: #EEF7E8;
-  --color-warning: #B7791F;
-  --color-warning-light: #FEF8EC;
-  --color-danger: #C53F41;
-  --color-danger-light: #FDF1F1;
+  --color-warning: #D97706;
+  --color-warning-light: #FEF3C7;
+  --color-on-warning-light: #92400E;
 
-  --color-bg: #F5F7F3;
+  --color-danger: #DC2626;
+  --color-danger-light: #FEE2E2;
+  --color-on-danger-light: #B91C1C;
+
+  --color-bg: #F7F9FC;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #EDF2EA;
-  --color-border: #E7ECE7;
+  --color-surface-subtle: #EEF2F6;
+  --color-border: #E5E7EB;
 
-  --color-text: #073B32;
-  --color-text-secondary: #104C3E;
-  --color-text-tertiary: #2B5446;
-  --color-muted: #2B5446;
+  --color-text: #172033;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #64748B;
+  --color-muted: #64748B;
+
+  /* Featured KPI / Brand Surfaces */
+  --color-featured-bg: #1E3A8A;
+  --color-featured-border: #1D4ED8;
+  --color-featured-text: #FFFFFF;
+  --color-featured-subtext: #DBEAFE;
+  --color-featured-icon-bg: rgb(255 255 255 / 0.16);
+  --color-featured-icon-text: #FFFFFF;
+
+  /* Sidebar Active State */
+  --color-sidebar-active-bg: #2563EB;
+  --color-sidebar-active-text: #FFFFFF;
+  --color-sidebar-dot: #93C5FD;
+
+  /* Backdrop & Shadows */
+  --color-backdrop: rgb(15 23 42 / 0.4);
 
   --radius-sm: 0.5rem;
   --radius-md: 0.6875rem;
@@ -39,45 +60,244 @@
   --radius-xl: 1.125rem;
   --radius-2xl: 1.25rem;
 
-  --shadow-sm: 0 1px 2px 0 rgb(7 59 50 / 0.04);
-  --shadow-md: 0 6px 20px -4px rgb(7 59 50 / 0.06), 0 2px 6px -2px rgb(7 59 50 / 0.03);
-  --shadow-lg: 0 14px 32px -6px rgb(7 59 50 / 0.12), 0 4px 10px -4px rgb(7 59 50 / 0.05);
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-md: 0 6px 20px -4px rgb(15 23 42 / 0.07), 0 2px 6px -2px rgb(15 23 42 / 0.03);
+  --shadow-lg: 0 14px 32px -6px rgb(15 23 42 / 0.12), 0 4px 10px -4px rgb(15 23 42 / 0.05);
 }
 
-html.dark {
+/* ==========================================================================
+   Theme 1: Ghost Theme — Cute, mysterious, elegant & softly magical
+   ========================================================================== */
+:root[data-theme="ghost"] {
   color-scheme: dark;
 
-  --color-primary: #145949;
-  --color-primary-hover: #1B6E5B;
-  --color-primary-light: rgb(167 232 109 / 0.14);
+  --color-primary: #8B5CF6;
+  --color-primary-hover: #7C3AED;
+  --color-primary-light: rgb(167 139 250 / 0.18);
+  --color-on-primary: #FFFFFF;
+  --color-primary-ink: #DDD6FE;
 
-  --color-accent: #A7E86D;
-  --color-accent-hover: #B8EE86;
-  --color-accent-light: rgb(167 232 109 / 0.2);
+  --color-accent: #A78BFA;
+  --color-accent-hover: #C4B5FD;
+  --color-accent-light: rgb(167 139 250 / 0.22);
+  --color-on-accent: #17152B;
 
-  --color-forest-secondary: #1D4D40;
-  --color-pale-green: rgb(167 232 109 / 0.1);
+  --color-success: #6EE7B7;
+  --color-success-light: rgb(110 231 183 / 0.16);
+  --color-on-success-light: #6EE7B7;
 
-  --color-success: #88C96A;
-  --color-success-light: rgb(121 184 91 / 0.16);
-  --color-warning: #ECC371;
-  --color-warning-light: rgb(232 183 93 / 0.16);
-  --color-danger: #EE8687;
-  --color-danger-light: rgb(228 111 112 / 0.16);
+  --color-warning: #FCD34D;
+  --color-warning-light: rgb(252 211 77 / 0.16);
+  --color-on-warning-light: #FDE68A;
 
-  --color-bg: #0B1512;
-  --color-surface: #12201C;
-  --color-surface-subtle: #182923;
-  --color-border: #22362E;
+  --color-danger: #FB7185;
+  --color-danger-light: rgb(251 113 133 / 0.16);
+  --color-on-danger-light: #FDA4AF;
 
-  --color-text: #F2F5F3;
-  --color-text-secondary: #D4E0DA;
-  --color-text-tertiary: #A6BAB0;
-  --color-muted: #A6BAB0;
+  --color-bg: #17152B;
+  --color-surface: #302957;
+  --color-surface-subtle: #242044;
+  --color-border: #433A75;
 
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
-  --shadow-md: 0 6px 20px -4px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 16px 36px -6px rgb(0 0 0 / 0.45);
+  --color-text: #F5F3FF;
+  --color-text-secondary: #DDD6FE;
+  --color-text-tertiary: #C4B5FD;
+  --color-muted: #C4B5FD;
+
+  --color-featured-bg: #3B316E;
+  --color-featured-border: #6D5CAE;
+  --color-featured-text: #F5F3FF;
+  --color-featured-subtext: #DDD6FE;
+  --color-featured-icon-bg: #A78BFA;
+  --color-featured-icon-text: #17152B;
+
+  --color-sidebar-active-bg: #7C3AED;
+  --color-sidebar-active-text: #FFFFFF;
+  --color-sidebar-dot: #DDD6FE;
+
+  --color-backdrop: rgb(12 10 26 / 0.7);
+
+  --shadow-sm: 0 2px 6px 0 rgb(9 7 22 / 0.35);
+  --shadow-md: 0 8px 24px -4px rgb(9 7 22 / 0.45), 0 0 18px -6px rgb(167 139 250 / 0.18);
+  --shadow-lg: 0 18px 40px -8px rgb(9 7 22 / 0.55), 0 0 24px -8px rgb(167 139 250 / 0.22);
+}
+
+/* ==========================================================================
+   Theme 2: Ghibli Theme — Peaceful countryside & natural warmth
+   ========================================================================== */
+:root[data-theme="ghibli"] {
+  color-scheme: light;
+
+  --color-primary: #416B4B;
+  --color-primary-hover: #34573D;
+  --color-primary-light: #DCE9D5;
+  --color-on-primary: #FFFFFF;
+  --color-primary-ink: #2E5237;
+
+  --color-accent: #EBCB91;
+  --color-accent-hover: #E2BC76;
+  --color-accent-light: #F7ECD4;
+  --color-on-accent: #293B2D;
+
+  --color-success: #3B7A4E;
+  --color-success-light: #DCE9D5;
+  --color-on-success-light: #293B2D;
+
+  --color-warning: #B8862D;
+  --color-warning-light: #F7ECD4;
+  --color-on-warning-light: #6B4C11;
+
+  --color-danger: #B86C56;
+  --color-danger-light: #F6E5DF;
+  --color-on-danger-light: #8E4B38;
+
+  --color-bg: #F5F2E8;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EDE9DA;
+  --color-border: #DCD6C4;
+
+  --color-text: #293B2D;
+  --color-text-secondary: #445948;
+  --color-text-tertiary: #627263;
+  --color-muted: #627263;
+
+  --color-featured-bg: #416B4B;
+  --color-featured-border: #34573D;
+  --color-featured-text: #FFFFFF;
+  --color-featured-subtext: #DCE9D5;
+  --color-featured-icon-bg: #EBCB91;
+  --color-featured-icon-text: #293B2D;
+
+  --color-sidebar-active-bg: #416B4B;
+  --color-sidebar-active-text: #FFFFFF;
+  --color-sidebar-dot: #EBCB91;
+
+  --color-backdrop: rgb(41 59 45 / 0.35);
+
+  --shadow-sm: 0 2px 4px 0 rgb(41 59 45 / 0.05);
+  --shadow-md: 0 8px 22px -4px rgb(41 59 45 / 0.08), 0 2px 6px -2px rgb(41 59 45 / 0.04);
+  --shadow-lg: 0 16px 34px -6px rgb(41 59 45 / 0.12), 0 4px 10px -4px rgb(41 59 45 / 0.05);
+}
+
+/* ==========================================================================
+   Theme 3: Normal Theme — Minimalistic modern SaaS finance dashboard
+   ========================================================================== */
+:root[data-theme="normal"] {
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Theme 4: Anime Theme — Modern Japanese sakura & lavender dusk
+   ========================================================================== */
+:root[data-theme="anime"] {
+  color-scheme: light;
+
+  --color-primary: #A855F7;
+  --color-primary-hover: #9333EA;
+  --color-primary-light: #F5EBFF;
+  --color-on-primary: #FFFFFF;
+  --color-primary-ink: #7E22CE;
+
+  --color-accent: #F9A8D4;
+  --color-accent-hover: #F472B6;
+  --color-accent-light: #FCE7F3;
+  --color-on-accent: #302344;
+
+  --color-success: #22A06B;
+  --color-success-light: #DCFCE7;
+  --color-on-success-light: #166534;
+
+  --color-warning: #D97706;
+  --color-warning-light: #FEF3C7;
+  --color-on-warning-light: #92400E;
+
+  --color-danger: #E76F91;
+  --color-danger-light: #FCE7F3;
+  --color-on-danger-light: #9D174D;
+
+  --color-bg: #F3EEFF;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #ECE3FF;
+  --color-border: #E2D4FA;
+
+  --color-text: #302344;
+  --color-text-secondary: #503D6E;
+  --color-text-tertiary: #6D598D;
+  --color-muted: #6D598D;
+
+  --color-featured-bg: #6D28D9;
+  --color-featured-border: #7C3AED;
+  --color-featured-text: #FFFFFF;
+  --color-featured-subtext: #F5D0FE;
+  --color-featured-icon-bg: #F9A8D4;
+  --color-featured-icon-text: #302344;
+
+  --color-sidebar-active-bg: #9333EA;
+  --color-sidebar-active-text: #FFFFFF;
+  --color-sidebar-dot: #F9A8D4;
+
+  --color-backdrop: rgb(48 35 68 / 0.38);
+
+  --shadow-sm: 0 2px 6px 0 rgb(109 40 217 / 0.06);
+  --shadow-md: 0 8px 22px -4px rgb(168 85 247 / 0.12), 0 2px 6px -2px rgb(236 72 153 / 0.06);
+  --shadow-lg: 0 16px 34px -6px rgb(109 40 217 / 0.16), 0 4px 10px -4px rgb(236 72 153 / 0.08);
+}
+
+/* ==========================================================================
+   Theme 5: Motivation Theme — Inspiring sunset charcoal & golden horizon
+   ========================================================================== */
+:root[data-theme="motivation"] {
+  color-scheme: dark;
+
+  --color-primary: #F59E0B;
+  --color-primary-hover: #D97706;
+  --color-primary-light: rgb(245 158 11 / 0.16);
+  --color-on-primary: #171717;
+  --color-primary-ink: #FBBF24;
+
+  --color-accent: #FBBF24;
+  --color-accent-hover: #FCD34D;
+  --color-accent-light: rgb(251 191 36 / 0.18);
+  --color-on-accent: #171717;
+
+  --color-success: #22C55E;
+  --color-success-light: rgb(34 197 94 / 0.16);
+  --color-on-success-light: #4ADE80;
+
+  --color-warning: #FBBF24;
+  --color-warning-light: rgb(251 191 36 / 0.16);
+  --color-on-warning-light: #FDE68A;
+
+  --color-danger: #EF4444;
+  --color-danger-light: rgb(239 68 68 / 0.16);
+  --color-on-danger-light: #FCA5A5;
+
+  --color-bg: #171717;
+  --color-surface: #33302C;
+  --color-surface-subtle: #262626;
+  --color-border: #47423B;
+
+  --color-text: #FFFFFF;
+  --color-text-secondary: #E5E5E5;
+  --color-text-tertiary: #D4D4D4;
+  --color-muted: #D4D4D4;
+
+  --color-featured-bg: #2B251E;
+  --color-featured-border: #B45309;
+  --color-featured-text: #FFFFFF;
+  --color-featured-subtext: #FDE68A;
+  --color-featured-icon-bg: #F59E0B;
+  --color-featured-icon-text: #171717;
+
+  --color-sidebar-active-bg: #F59E0B;
+  --color-sidebar-active-text: #171717;
+  --color-sidebar-dot: #171717;
+
+  --color-backdrop: rgb(10 10 10 / 0.72);
+
+  --shadow-sm: 0 2px 6px 0 rgb(0 0 0 / 0.35);
+  --shadow-md: 0 8px 24px -4px rgb(0 0 0 / 0.45), 0 0 18px -8px rgb(245 158 11 / 0.16);
+  --shadow-lg: 0 18px 40px -8px rgb(0 0 0 / 0.55), 0 0 24px -10px rgb(251 191 36 / 0.2);
 }
 
 @layer base {
@@ -90,7 +310,7 @@ html.dark {
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply bg-bg text-text antialiased transition-colors duration-200;
+    @apply bg-bg text-text antialiased transition-colors duration-300;
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
@@ -100,19 +320,30 @@ html.dark {
   }
   ::selection {
     background-color: var(--color-accent-light);
-    color: #073B32;
+    color: var(--color-text);
   }
+}
+
+/* Theme-specific subtle card & featured enhancements */
+[data-theme="ghost"] .featured-balance-card {
+  background-image: linear-gradient(135deg, #3C3270 0%, #242044 100%);
+}
+[data-theme="anime"] .featured-balance-card {
+  background-image: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+}
+[data-theme="motivation"] .featured-balance-card {
+  background-image: linear-gradient(135deg, #3A3126 0%, #26221D 60%, #422E14 100%);
+}
+[data-theme="normal"] .featured-balance-card {
+  background-image: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+}
+[data-theme="ghibli"] .featured-balance-card {
+  background-image: linear-gradient(135deg, #36593F 0%, #416B4B 100%);
 }
 
 html.dark .bg-gray-50,
 html.dark .bg-gray-100 {
   background-color: var(--color-surface-subtle);
-}
-
-html.dark .hover\:bg-gray-50:hover,
-html.dark .hover\:bg-gray-100:hover,
-html.dark .hover\:bg-gray-200:hover {
-  background-color: #1F352E;
 }
 
 html.dark .text-gray-900,
@@ -179,5 +410,42 @@ html.dark textarea {
       opacity: 1;
       transform: translateX(0);
     }
+  }
+  .animate-ghost-float {
+    animation: ghostFloat 5.5s ease-in-out infinite;
+  }
+  @keyframes ghostFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+  .animate-sakura-fall {
+    animation: sakuraDrift 14s linear infinite;
+  }
+  @keyframes sakuraDrift {
+    0% {
+      transform: translate3d(0, -10px, 0) rotate(0deg);
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.7;
+    }
+    88% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: translate3d(42px, 240px, 0) rotate(220deg);
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ghost-float,
+  .animate-sakura-fall {
+    animation: none !important;
   }
 }

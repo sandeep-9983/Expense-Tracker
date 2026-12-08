@@ -9,22 +9,18 @@ import { AlertDialog } from "../../components/ui/Dialog";
 import { Switch } from "../../components/ui/Switch";
 import { CategoryIcon } from "../../components/ui/CategoryIcon";
 import { CategoryFormDialog } from "../../components/forms/CategoryFormDialog";
+import { ThemeGallerySelector } from "../../components/theme/ThemeSwitcher";
 import { useAuth, useFinance, useTheme } from "../../hooks/useAppHooks";
 import { exportService } from "../../services/exportService";
 import { toast } from "../../components/ui/toastStore";
-import type { CreateCategoryInput, Currency, ThemeMode } from "../../types";
-import { User, Download, KeyRound, Plus, Trash2, RotateCcw, LogOut } from "lucide-react";
+import { normalizeThemeId, THEME_CONFIG } from "../../themes/themeConfig";
+import type { CreateCategoryInput, Currency, ThemeId } from "../../types";
+import { User, Download, KeyRound, Plus, Trash2, RotateCcw, LogOut, Palette } from "lucide-react";
 
 const CURRENCY_OPTIONS: SelectOption[] = [
   { value: "INR", label: "Indian Rupee (₹)" },
   { value: "USD", label: "US Dollar ($)" },
   { value: "EUR", label: "Euro (€)" },
-];
-
-const THEME_OPTIONS: SelectOption[] = [
-  { value: "system", label: "System Default" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
 ];
 
 const THRESHOLD_OPTIONS: SelectOption[] = [
@@ -67,7 +63,7 @@ function SettingsPageContent({
   "session" | "mode" | "updateProfile" | "updateSettings" | "changePassword" | "deleteAccount" | "logout"
 >) {
   const navigate = useNavigate();
-  const { resolvedTheme, setTheme: applyTheme } = useTheme();
+  const { theme: activeTheme, setTheme: applyTheme } = useTheme();
   const { categories, expenses, income, createCategory, deleteCategory, resetDemoData } = useFinance();
 
   const [fullName, setFullName] = useState(session?.user.fullName ?? "");
@@ -75,7 +71,6 @@ function SettingsPageContent({
   const [savingProfile, setSavingProfile] = useState(false);
 
   const [currency, setCurrency] = useState<Currency>(session?.settings.currency ?? "INR");
-  const [theme, setTheme] = useState<ThemeMode>(session?.settings.theme ?? "system");
   const [emailNotifications, setEmailNotifications] = useState(
     session?.settings.emailNotifications ?? true
   );
@@ -112,7 +107,7 @@ function SettingsPageContent({
     try {
       await updateSettings({
         currency,
-        theme,
+        theme: normalizeThemeId(activeTheme),
         emailNotifications,
         budgetAlertThreshold: Number(threshold),
       });
@@ -124,15 +119,13 @@ function SettingsPageContent({
     }
   };
 
-  const handleQuickDarkMode = async (enabled: boolean) => {
-    const next: ThemeMode = enabled ? "dark" : "light";
-    setTheme(next);
+  const handleSelectTheme = async (next: ThemeId) => {
     applyTheme(next);
     try {
       await updateSettings({ theme: next });
-      toast.info("Theme updated", `Switched to ${next} mode.`);
+      toast.info("Theme updated", `${THEME_CONFIG[next].label} saved to your preferences.`);
     } catch {
-      // Theme applied locally
+      toast.info("Theme applied", `${THEME_CONFIG[next].label} is active locally.`);
     }
   };
 
@@ -233,7 +226,7 @@ function SettingsPageContent({
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <div className="flex items-center gap-4">
               <div className="h-14 w-14 rounded-2xl bg-primary-light flex items-center justify-center flex-shrink-0">
-                <User className="h-7 w-7 text-[#073B32] dark:text-[#F2F5F3]" aria-hidden="true" />
+                <User className="h-7 w-7 text-primary-ink" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <h3 className="font-semibold text-text font-heading truncate">{session?.user.fullName}</h3>
@@ -264,6 +257,28 @@ function SettingsPageContent({
         </CardContent>
       </Card>
 
+      {/* Appearance & 5-Theme Selector */}
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between gap-2">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <Palette className="h-4 w-4 text-primary-ink" aria-hidden="true" />
+              Appearance &amp; Visual Themes
+            </CardTitle>
+            <p className="text-xs text-muted mt-1">
+              Switch themes anytime — changes apply instantly across every page and save to your account.
+            </p>
+          </div>
+          <Badge variant="info">{THEME_CONFIG[activeTheme].label}</Badge>
+        </CardHeader>
+        <CardContent>
+          <ThemeGallerySelector
+            value={activeTheme}
+            onSelect={(id) => void handleSelectTheme(id)}
+          />
+        </CardContent>
+      </Card>
+
       {/* Preferences & Toggles */}
       <Card>
         <CardHeader>
@@ -271,18 +286,12 @@ function SettingsPageContent({
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSavePreferences} className="space-y-5">
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2">
               <Select
                 label="Currency"
                 options={CURRENCY_OPTIONS}
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as Currency)}
-              />
-              <Select
-                label="Theme Mode"
-                options={THEME_OPTIONS}
-                value={theme}
-                onChange={(e) => setTheme(e.target.value as ThemeMode)}
               />
               <Select
                 label="Budget Alert Threshold"
@@ -293,13 +302,6 @@ function SettingsPageContent({
             </div>
 
             <div className="space-y-4 pt-2 border-t border-border/70">
-              <Switch
-                id="dark-mode-toggle"
-                label="Dark Mode"
-                description="Use the dark charcoal-green palette across all charts and views"
-                checked={resolvedTheme === "dark"}
-                onCheckedChange={(checked) => void handleQuickDarkMode(checked)}
-              />
               <Switch
                 id="email-notifications-toggle"
                 label="Email Notifications"

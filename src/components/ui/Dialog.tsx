@@ -39,7 +39,7 @@ export function Dialog({
   return (
     <Fragment>
       <div
-        className="fixed inset-0 z-50 bg-[#073B32]/35 dark:bg-black/60 backdrop-blur-[2px] animate-in"
+        className="fixed inset-0 z-50 bg-backdrop backdrop-blur-[2px] animate-in"
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />

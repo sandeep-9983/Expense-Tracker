@@ -41,7 +41,7 @@ TableBody.displayName = "TableBody";
 
 export const TableFooter = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSectionElement>>(
   ({ className, children, ...props }, ref) => (
-    <tfoot ref={ref} className={cn("border-t bg-gray-50 font-medium [&>tr]:last:border-b-0", className)} {...props}>
+    <tfoot ref={ref} className={cn("border-t bg-surface-subtle font-medium [&>tr]:last:border-b-0", className)} {...props}>
       {children}
     </tfoot>
   )

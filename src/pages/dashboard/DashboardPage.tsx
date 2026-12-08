@@ -8,6 +8,7 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { ProgressBar } from "../../components/ui/ProgressBar";
 import { Skeleton } from "../../components/ui/Skeleton";
 import { CategoryIcon } from "../../components/ui/CategoryIcon";
+import { FinancialStatusCard } from "../../components/theme/ThemeScenery";
 import { IncomeExpenseChart } from "../../components/charts/IncomeExpenseChart";
 import { CategoryDonutChart } from "../../components/charts/CategoryDonutChart";
 import { SpendingTrendChart } from "../../components/charts/SpendingTrendChart";
@@ -51,6 +52,7 @@ export function DashboardPage() {
     expenses,
     income,
     budgetsWithProgress,
+    budgetAlerts,
     savingsGoals,
     summary,
     isLoading,
@@ -148,7 +150,7 @@ export function DashboardPage() {
           </h2>
           <p className="text-sm text-muted mt-1 flex items-center gap-2 flex-wrap">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5 text-[#073B32] dark:text-[#F2F5F3]" aria-hidden="true" />
+              <CalendarDays className="h-3.5 w-3.5 text-primary-ink" aria-hidden="true" />
               {todayFormatted}
             </span>
             <span>·</span>
@@ -199,7 +201,7 @@ export function DashboardPage() {
           value={format(summary.monthlySavings)}
           sublabel={`${summary.savingsRate.toFixed(1)}% savings rate`}
           icon={<PiggyBank className="h-5 w-5" aria-hidden="true" />}
-          iconContainerClassName="bg-primary-light text-[#073B32] dark:text-[#F2F5F3]"
+          iconContainerClassName="bg-primary-light text-primary-ink"
         />
         <StatCard
           label="Available Budget"
@@ -213,6 +215,14 @@ export function DashboardPage() {
           iconContainerClassName="bg-warning-light text-warning"
         />
       </div>
+
+      {/* Financial Status & Theme Inspiration Card */}
+      <FinancialStatusCard
+        summary={summary}
+        budgetAlerts={budgetAlerts}
+        goalsCount={savingsGoals.length}
+        completedGoalsCount={savingsGoals.filter((g) => g.status === "completed").length}
+      />
 
       {/* Financial Summary Strip */}
       <Card>
@@ -246,7 +256,7 @@ export function DashboardPage() {
             </div>
             <Link
               to="/analytics"
-              className="text-xs font-semibold text-[#073B32] dark:text-[#F2F5F3] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-semibold text-primary-ink hover:underline inline-flex items-center gap-1"
             >
               Full report <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
@@ -289,7 +299,7 @@ export function DashboardPage() {
             <CardTitle>Recent Transactions</CardTitle>
             <Link
               to="/expenses"
-              className="text-xs font-semibold text-[#073B32] dark:text-[#F2F5F3] hover:underline"
+              className="text-xs font-semibold text-primary-ink hover:underline"
             >
               View all
             </Link>
@@ -316,7 +326,7 @@ export function DashboardPage() {
                           className={cn(
                             "h-9 w-9 rounded-xl flex items-center justify-center flex-shrink-0",
                             txn.type === "income"
-                              ? "bg-primary-light text-[#073B32] dark:text-[#F2F5F3]"
+                              ? "bg-primary-light text-primary-ink"
                               : "bg-surface-subtle text-text-secondary"
                           )}
                         >
@@ -352,7 +362,7 @@ export function DashboardPage() {
             <CardTitle>Budget Overview</CardTitle>
             <Link
               to="/budgets"
-              className="text-xs font-semibold text-[#073B32] dark:text-[#F2F5F3] hover:underline"
+              className="text-xs font-semibold text-primary-ink hover:underline"
             >
               Manage
             </Link>
@@ -421,7 +431,7 @@ export function DashboardPage() {
             <CardTitle>Savings Goal Progress</CardTitle>
             <Link
               to="/savings"
-              className="text-xs font-semibold text-[#073B32] dark:text-[#F2F5F3] hover:underline"
+              className="text-xs font-semibold text-primary-ink hover:underline"
             >
               View goals
             </Link>

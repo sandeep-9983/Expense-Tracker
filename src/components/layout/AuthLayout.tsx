@@ -1,20 +1,28 @@
 import { Outlet } from "react-router-dom";
-import { TrendingUp } from "lucide-react";
+import { ThemeBackdrop, ThemeBrandEmblem } from "../theme/ThemeScenery";
+import { ThemeSwitcherPopover } from "../theme/ThemeSwitcher";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function AuthLayout() {
   return (
-    <div className="min-h-screen bg-bg flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-bg text-text relative flex items-center justify-center p-4 sm:p-6">
+      <ThemeBackdrop variant="auth" />
+
+      {/* Top-right Theme Switcher on Auth Pages */}
+      <div className="fixed top-4 right-4 z-30">
+        <ThemeSwitcherPopover />
+      </div>
+
+      <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-7">
-          <div className="inline-flex items-center justify-center h-12 w-12 rounded-[14px] bg-[#073B32] text-[#A7E86D] shadow-sm mb-3.5">
-            <TrendingUp className="h-6 w-6" aria-hidden="true" />
+          <div className="inline-flex mb-3.5">
+            <ThemeBrandEmblem size="lg" />
           </div>
           <h1 className="text-2xl font-bold text-text font-heading">ExpenseTracker</h1>
           <p className="text-sm text-muted mt-1">Minimalist personal finance &amp; wealth clarity</p>
         </div>
-        <div className="rounded-[20px] border border-border bg-surface p-6 sm:p-7 shadow-md">
+        <div className="rounded-[20px] border border-border bg-surface/95 backdrop-blur-sm p-6 sm:p-7 shadow-md">
           <Outlet />
         </div>
         <p className="text-center text-xs text-muted mt-6">

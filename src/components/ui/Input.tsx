@@ -23,7 +23,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            "w-full rounded-[11px] border border-border bg-surface text-text px-3.5 py-2.5 text-sm placeholder:text-muted focus:border-primary dark:focus:border-accent focus:outline-none focus:ring-2 focus:ring-primary/15 dark:focus:ring-accent/20 transition-colors disabled:opacity-60 disabled:bg-surface-subtle",
+            "w-full rounded-[11px] border border-border bg-surface text-text px-3.5 py-2.5 text-sm placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors disabled:opacity-60 disabled:bg-surface-subtle",
             error && "border-danger focus:border-danger focus:ring-danger/20",
             className
           )}

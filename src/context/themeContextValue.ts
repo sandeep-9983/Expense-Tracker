@@ -1,10 +1,12 @@
 import { createContext } from "react";
-import type { ThemeMode } from "../types";
+import type { ThemeId } from "../types";
+import type { ThemeDefinition } from "../themes/themeConfig";
 
 export interface ThemeContextValue {
-  theme: ThemeMode;
+  theme: ThemeId;
+  themeConfig: ThemeDefinition;
   resolvedTheme: "light" | "dark";
-  setTheme: (theme: ThemeMode) => void;
+  setTheme: (theme: ThemeId) => void;
 }
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);

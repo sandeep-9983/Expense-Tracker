@@ -11,10 +11,10 @@ import {
   User,
   LogOut,
   X,
-  TrendingUp,
   ChevronUp,
 } from "lucide-react";
 import { DropdownMenuRoot, DropdownMenuItem, DropdownMenuSeparator } from "../ui/DropdownMenu";
+import { ThemeBrandEmblem } from "../theme/ThemeScenery";
 import { useAuth } from "../../hooks/useAppHooks";
 import { toast } from "../ui/toastStore";
 
@@ -66,9 +66,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           onClick={onNavigate}
           className="flex items-center gap-3 group"
         >
-          <div className="h-9 w-9 rounded-[12px] bg-[#073B32] text-[#A7E86D] flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105">
-            <TrendingUp className="h-5 w-5" aria-hidden="true" />
-          </div>
+          <ThemeBrandEmblem />
           <div>
             <span className="block text-[17px] font-bold text-text font-heading leading-tight tracking-tight">
               ExpenseTracker
@@ -113,8 +111,8 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                 cn(
                   "flex items-center justify-between gap-3 rounded-[13px] px-3.5 py-2.5 text-sm font-medium transition-all duration-150",
                   isActive
-                    ? "bg-[#073B32] dark:bg-[#145949] text-white shadow-sm"
-                    : "text-[#104C3E] dark:text-muted hover:bg-primary-light/70 hover:text-[#073B32] dark:hover:text-text"
+                    ? "bg-sidebar-active-bg text-sidebar-active-text shadow-sm"
+                    : "text-text-secondary hover:bg-primary-light/70 hover:text-primary-ink"
                 )
               }
               aria-current={isActive ? "page" : undefined}
@@ -123,14 +121,14 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                 <item.icon
                   className={cn(
                     "h-[18px] w-[18px] flex-shrink-0 transition-colors",
-                    isActive ? "text-white" : "text-[#104C3E] dark:text-muted"
+                    isActive ? "text-sidebar-active-text" : "text-text-secondary"
                   )}
                   aria-hidden="true"
                 />
                 <span className={cn(isActive && "font-semibold")}>{item.name}</span>
               </div>
               {isActive && (
-                <span className="h-1.5 w-1.5 rounded-full bg-[#A7E86D]" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-sidebar-dot" aria-hidden="true" />
               )}
             </NavLink>
           );
@@ -167,7 +165,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                 aria-expanded={open}
                 aria-haspopup="true"
               >
-                <div className="h-9 w-9 rounded-full bg-[#A7E86D] text-[#073B32] flex items-center justify-center flex-shrink-0 text-xs font-bold font-heading">
+                <div className="h-9 w-9 rounded-full bg-accent text-on-accent flex items-center justify-center flex-shrink-0 text-xs font-bold font-heading">
                   {getInitials(fullName)}
                 </div>
                 <div className="flex-1 min-w-0 text-left">

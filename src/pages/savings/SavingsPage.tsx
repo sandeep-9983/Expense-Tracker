@@ -134,7 +134,7 @@ export function SavingsPage() {
             value={`${stats.overallPct.toFixed(1)}%`}
             sublabel="Across all active & completed goals"
             icon={<Target className="h-5 w-5" aria-hidden="true" />}
-            iconContainerClassName="bg-primary-light text-[#073B32] dark:text-[#F2F5F3]"
+            iconContainerClassName="bg-primary-light text-primary-ink"
           />
           <StatCard
             label="Completed Goals"
@@ -253,7 +253,7 @@ export function SavingsPage() {
                           setEditingGoal(goal);
                           setGoalFormOpen(true);
                         }}
-                        className="p-1.5 text-muted hover:text-[#073B32] dark:hover:text-[#F2F5F3] hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
+                        className="p-1.5 text-muted hover:text-primary-ink hover:bg-primary-light/70 rounded-xl transition-colors cursor-pointer"
                         aria-label="Edit goal"
                       >
                         <Edit className="h-4 w-4" aria-hidden="true" />

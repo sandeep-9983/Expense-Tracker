@@ -7,8 +7,6 @@ import {
   LogOut,
   User,
   Settings,
-  Sun,
-  Moon,
   AlertTriangle,
   Search,
   ArrowUpRight,
@@ -16,7 +14,8 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "../ui/Button";
-import { useAuth, useCurrency, useFinance, useTheme } from "../../hooks/useAppHooks";
+import { ThemeSwitcherPopover } from "../theme/ThemeSwitcher";
+import { useAuth, useCurrency, useFinance } from "../../hooks/useAppHooks";
 import { toast } from "../ui/toastStore";
 import { cn } from "../../lib/utils";
 import { computeUnifiedTransactions } from "../../utils/finance";
@@ -55,9 +54,8 @@ export function Header({ onMenuClick }: HeaderProps) {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const { session, logout, updateSettings } = useAuth();
+  const { session, logout } = useAuth();
   const { budgetAlerts, expenses, income, categories } = useFinance();
-  const { resolvedTheme, setTheme } = useTheme();
   const { format } = useCurrency();
 
   const meta = ROUTE_TITLES[location.pathname] ?? ROUTE_TITLES["/"];
@@ -105,18 +103,6 @@ export function Header({ onMenuClick }: HeaderProps) {
     };
   }, []);
 
-  const handleToggleTheme = async () => {
-    const next = resolvedTheme === "dark" ? "light" : "dark";
-    setTheme(next);
-    if (session) {
-      try {
-        await updateSettings({ theme: next });
-      } catch {
-        // Local theme already applied
-      }
-    }
-  };
-
   const handleSignOut = async () => {
     setShowUserMenu(false);
     await logout();
@@ -125,7 +111,7 @@ export function Header({ onMenuClick }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-[72px] bg-bg/90 dark:bg-bg/90 backdrop-blur-md border-b border-border/80 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 h-[72px] bg-bg/90 backdrop-blur-md border-b border-border/80 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
       {/* Left: Mobile Menu + Current Page Title */}
       <div className="flex items-center gap-3 min-w-0">
         <Button
@@ -164,7 +150,7 @@ export function Header({ onMenuClick }: HeaderProps) {
             }}
             placeholder="Search transactions..."
             aria-label="Global transaction search"
-            className="w-full h-10 rounded-[12px] border border-border bg-surface text-text pl-10 pr-8 text-sm placeholder:text-muted focus:border-primary dark:focus:border-accent focus:outline-none focus:ring-2 focus:ring-primary/15 transition-colors"
+            className="w-full h-10 rounded-[12px] border border-border bg-surface text-text pl-10 pr-8 text-sm placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
           />
           {searchQuery && (
             <button
@@ -248,20 +234,8 @@ export function Header({ onMenuClick }: HeaderProps) {
           )}
         </div>
 
-        {/* Theme Toggle */}
-        <button
-          type="button"
-          onClick={handleToggleTheme}
-          aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-          className="h-10 w-10 rounded-[12px] border border-border bg-surface flex items-center justify-center text-text-secondary hover:text-text hover:bg-surface-subtle transition-colors cursor-pointer"
-        >
-          {resolvedTheme === "dark" ? (
-            <Sun className="h-4 w-4 text-[#F2F5F3]" aria-hidden="true" />
-          ) : (
-            <Moon className="h-4 w-4 text-[#073B32]" aria-hidden="true" />
-          )}
-        </button>
+        {/* 5-Theme Switcher */}
+        <ThemeSwitcherPopover />
 
         {/* Budget Alert Bell */}
         <div className="relative" ref={notifRef}>
@@ -283,7 +257,7 @@ export function Header({ onMenuClick }: HeaderProps) {
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Budget Alerts
                 </span>
-                <span className="text-xs font-semibold text-[#073B32] dark:text-[#F2F5F3]">
+                <span className="text-xs font-semibold text-primary-ink">
                   {budgetAlerts.length} active
                 </span>
               </div>
@@ -335,7 +309,7 @@ export function Header({ onMenuClick }: HeaderProps) {
             aria-expanded={showUserMenu}
             className="h-10 flex items-center gap-2 pl-1.5 pr-2.5 rounded-[12px] border border-border bg-surface hover:bg-surface-subtle transition-colors cursor-pointer"
           >
-            <div className="h-7 w-7 rounded-full bg-[#A7E86D] text-[#073B32] flex items-center justify-center text-[11px] font-bold font-heading">
+            <div className="h-7 w-7 rounded-full bg-accent text-on-accent flex items-center justify-center text-[11px] font-bold font-heading">
               {getInitials(fullName)}
             </div>
             <span className="hidden md:inline text-sm font-semibold text-text max-w-[120px] truncate">

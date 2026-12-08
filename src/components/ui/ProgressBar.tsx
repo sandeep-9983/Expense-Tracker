@@ -18,8 +18,8 @@ export function ProgressBar({
   const clamped = Math.max(0, Math.min(value, 100));
 
   const toneClasses = {
-    lime: "bg-accent dark:bg-accent",
-    forest: "bg-primary",
+    lime: "bg-primary",
+    forest: "bg-success",
     warning: "bg-warning",
     danger: "bg-danger",
     custom: "",

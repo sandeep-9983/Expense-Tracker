@@ -26,6 +26,7 @@ import type {
 } from "../types";
 import { getCurrentMonthStart, getOffsetMonthStart, toMonthStart, todayISO } from "../utils/date.ts";
 import { fromCents, toCents } from "../utils/finance.ts";
+import { normalizeThemeId } from "../themes/themeConfig.ts";
 import {
   AppError,
   SYSTEM_DEFAULT_CATEGORIES,
@@ -241,7 +242,7 @@ function createInitialDb(): LocalDatabase {
         settings: {
           userId: DEMO_USER_ID,
           currency: "INR",
-          theme: "system",
+          theme: "normal",
           emailNotifications: true,
           budgetAlertThreshold: 80,
           createdAt: now,
@@ -295,7 +296,10 @@ export class LocalRepository implements FinanceRepository {
     if (!record) return null;
     return {
       user: record.profile,
-      settings: record.settings,
+      settings: {
+        ...record.settings,
+        theme: normalizeThemeId(record.settings.theme),
+      },
       mode: "local",
     };
   }
@@ -313,7 +317,10 @@ export class LocalRepository implements FinanceRepository {
     saveDb(db);
     return {
       user: match.profile,
-      settings: match.settings,
+      settings: {
+        ...match.settings,
+        theme: normalizeThemeId(match.settings.theme),
+      },
       mode: "local",
     };
   }
@@ -329,7 +336,10 @@ export class LocalRepository implements FinanceRepository {
     const demo = db.users[DEMO_USER_ID];
     return {
       user: demo.profile,
-      settings: demo.settings,
+      settings: {
+        ...demo.settings,
+        theme: normalizeThemeId(demo.settings.theme),
+      },
       mode: "local",
     };
   }
@@ -360,7 +370,7 @@ export class LocalRepository implements FinanceRepository {
       settings: {
         userId,
         currency: "INR",
-        theme: "system",
+        theme: "normal",
         emailNotifications: true,
         budgetAlertThreshold: 80,
         createdAt: now,
@@ -504,6 +514,7 @@ export class LocalRepository implements FinanceRepository {
     user.settings = {
       ...user.settings,
       ...input,
+      theme: normalizeThemeId(input.theme ?? user.settings.theme),
       updatedAt: new Date().toISOString(),
     };
     saveDb(db);

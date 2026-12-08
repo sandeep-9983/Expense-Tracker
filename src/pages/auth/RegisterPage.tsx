@@ -116,7 +116,7 @@ export function RegisterPage() {
         </Button>
         <p className="text-center text-sm text-muted">
           Already have an account?{" "}
-          <Link to="/login" className="text-[#073B32] dark:text-[#F2F5F3] hover:underline font-semibold">
+          <Link to="/login" className="text-primary-ink hover:underline font-semibold">
             Sign in
           </Link>
         </p>

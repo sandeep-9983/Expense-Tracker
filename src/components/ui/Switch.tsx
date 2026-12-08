@@ -49,8 +49,8 @@ export function Switch({
           className={cn(
             "inline-block h-4.5 w-4.5 transform rounded-full transition-transform duration-200 shadow-sm",
             checked
-              ? "translate-x-[22px] bg-accent"
-              : "translate-x-[3px] bg-white dark:bg-text-secondary"
+              ? "translate-x-[22px] bg-on-primary"
+              : "translate-x-[3px] bg-white"
           )}
         />
       </button>

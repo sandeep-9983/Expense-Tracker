@@ -15,15 +15,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        "bg-primary text-white hover:bg-primary-hover shadow-sm",
+        "bg-primary text-on-primary hover:bg-primary-hover shadow-sm",
       secondary:
-        "bg-accent text-[#073B32] hover:bg-accent-hover shadow-sm",
+        "bg-accent text-on-accent hover:bg-accent-hover shadow-sm",
       danger:
-        "bg-danger-light text-[#9B2C2C] dark:text-danger hover:bg-danger/20 border border-danger/20",
+        "bg-danger-light text-on-danger-light hover:bg-danger/20 border border-danger/25",
       ghost:
         "bg-transparent text-text-secondary hover:bg-surface-subtle hover:text-text",
       outline:
-        "border border-border bg-surface text-[#073B32] dark:text-[#F2F5F3] hover:bg-primary-light/70 hover:border-primary/25",
+        "border border-border bg-surface text-primary-ink hover:bg-primary-light/70 hover:border-primary/35",
     };
 
     const sizes = {

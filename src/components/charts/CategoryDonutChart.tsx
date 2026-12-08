@@ -1,17 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import type { CategoryBreakdown } from "../../types";
-import { useCurrency } from "../../hooks/useAppHooks";
-
-const FYNIX_CHART_PALETTE = [
-  "#073B32",
-  "#79B85B",
-  "#A7E86D",
-  "#104C3E",
-  "#E8B75D",
-  "#E46F70",
-  "#4E8934",
-  "#84918A",
-];
+import { useCurrency, useTheme } from "../../hooks/useAppHooks";
 
 interface CategoryDonutChartProps {
   data: CategoryBreakdown[];
@@ -20,6 +9,8 @@ interface CategoryDonutChartProps {
 
 export function CategoryDonutChart({ data, heightClass = "h-56" }: CategoryDonutChartProps) {
   const { format } = useCurrency();
+  const { themeConfig } = useTheme();
+  const palette = themeConfig.chartPalette;
 
   if (data.length === 0) {
     return (
@@ -49,7 +40,7 @@ export function CategoryDonutChart({ data, heightClass = "h-56" }: CategoryDonut
               {data.map((entry, idx) => (
                 <Cell
                   key={entry.categoryId}
-                  fill={entry.color || FYNIX_CHART_PALETTE[idx % FYNIX_CHART_PALETTE.length]}
+                  fill={palette[idx % palette.length] || entry.color}
                 />
               ))}
             </Pie>
@@ -62,30 +53,31 @@ export function CategoryDonutChart({ data, heightClass = "h-56" }: CategoryDonut
                 fontSize: "12px",
                 boxShadow: "var(--shadow-md)",
               }}
+              itemStyle={{ color: "var(--color-text)" }}
               formatter={(value, name) => [format(Number(value ?? 0)), String(name ?? "")]}
             />
           </PieChart>
         </ResponsiveContainer>
       </div>
       <div className="space-y-2.5">
-        {data.slice(0, 6).map((item, idx) => (
-          <div key={item.categoryId} className="flex items-center justify-between text-sm">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span
-                className="h-2.5 w-2.5 rounded-full flex-shrink-0"
-                style={{
-                  backgroundColor:
-                    item.color || FYNIX_CHART_PALETTE[idx % FYNIX_CHART_PALETTE.length],
-                }}
-              />
-              <span className="text-text-secondary truncate">{item.category}</span>
+        {data.slice(0, 6).map((item, idx) => {
+          const swatchColor = palette[idx % palette.length] || item.color;
+          return (
+            <div key={item.categoryId} className="flex items-center justify-between text-sm">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className="h-2.5 w-2.5 rounded-full flex-shrink-0"
+                  style={{ backgroundColor: swatchColor }}
+                />
+                <span className="text-text-secondary truncate">{item.category}</span>
+              </div>
+              <div className="flex items-center gap-3 tabular-nums flex-shrink-0">
+                <span className="text-xs text-muted">{item.percentage.toFixed(1)}%</span>
+                <span className="font-semibold text-text font-heading">{format(item.amount)}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-3 tabular-nums flex-shrink-0">
-              <span className="text-xs text-muted">{item.percentage.toFixed(1)}%</span>
-              <span className="font-semibold text-text font-heading">{format(item.amount)}</span>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
